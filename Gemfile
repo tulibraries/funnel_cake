@@ -6,8 +6,8 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 gem "rails", "~> 8.1"
 
 gem "base64", "0.3.0"
-gem "blacklight", "~> 8.13.0"
-gem "blacklight_oai_provider", github: "projectblacklight/blacklight_oai_provider", branch: "main"
+gem "blacklight", "~> 9.3"
+gem "blacklight_oai_provider", github: "tulibraries/blacklight_oai_provider", branch: "blacklight-9"
 gem "bootsnap", ">= 1.1.0", require: false
 gem "bootstrap"
 gem "dartsass-rails", "~> 0.5"
