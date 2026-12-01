@@ -20,4 +20,10 @@ RSpec.describe CatalogController do
       )
     end
   end
+
+  describe "advanced search" do
+    it "is disabled" do
+      expect(described_class.blacklight_config.advanced_search.enabled).to be(false)
+    end
+  end
 end
