@@ -64,5 +64,8 @@ jobs:
       - name: Setup database
         run: bundle exec rails db:setup
 
+      - name: Build CSS
+        run: bundle exec rails dartsass:build
+
       - name: Run tests
         run: bundle exec rspec spec
