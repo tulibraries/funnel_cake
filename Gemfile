@@ -7,7 +7,7 @@ gem "rails", "~> 8.1"
 
 gem "base64", "0.3.0"
 gem "blacklight", "~> 9.3"
-gem "blacklight_oai_provider", github: "tulibraries/blacklight_oai_provider", branch: "blacklight-9"
+gem "blacklight_oai_provider", github: "tulibraries/blacklight_oai_provider", tag: "v7.0.2-tul.1"
 gem "bootsnap", ">= 1.1.0", require: false
 gem "bootstrap"
 gem "dartsass-rails", "~> 0.5"

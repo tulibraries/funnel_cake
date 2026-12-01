@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/tulibraries/blacklight_oai_provider.git
-  revision: 45ef042eb1f0998998b153984c3686bc9034d0cf
-  branch: blacklight-9
+  revision: 9962da421f49526f517c6f83c4588533dcc62dc4
+  tag: v7.0.2-tul.1
   specs:
     blacklight_oai_provider (7.0.2)
       blacklight (>= 8.0, < 10)
