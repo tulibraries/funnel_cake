@@ -25,11 +25,7 @@ class CsvSearchBuilder < ::SearchBuilder
     solr_parameters[:rows] = ROWS_PER_BATCH
     # Only the fields the csv actually renders need to come back from Solr.
     solr_parameters[:fl] = csv_field_list
-    if blacklight_params["cursorMark"]
-      solr_parameters[:cursorMark] = blacklight_params["cursorMark"]
-    else
-      solr_parameters[:cursorMark] = "*"
-    end
+    solr_parameters[:cursorMark] = search_state.params["cursorMark"] || "*"
   end
 
   private

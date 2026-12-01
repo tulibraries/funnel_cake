@@ -53,7 +53,10 @@ RSpec.describe CsvSearchBuilder , type: :model do
     end
 
     context "when a cursorMark is in the solr repsonse" do
-      let(:prepocess) { subject.blacklight_params["cursorMark"] = "newCursorMark" }
+      let(:search_builder) do
+        described_class.new(context).with(ActionController::Parameters.new(cursorMark: "newCursorMark"))
+      end
+
       it "adds the nextCursorMark to the cursorMark paramter when defined" do
         expect(solr_parameters["cursorMark"]).to eq("newCursorMark")
       end
