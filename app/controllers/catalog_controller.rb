@@ -51,6 +51,7 @@ class CatalogController < ApplicationController
     config.add_show_tools_partial(:sms, if: :render_sms_action?, callback: :sms_action, validator: :validate_sms_params)
     config.add_show_tools_partial(:citation)
     config.show.document_component = FunnelCake::DocumentComponent
+    config.show.sidebar_component = FunnelCake::ShowSidebarComponent
 
     config.add_nav_action(:bookmark, partial: "blacklight/nav/bookmark", if: :render_bookmarks_control?)
     config.add_nav_action(:search_history, partial: "blacklight/nav/search_history")
@@ -122,12 +123,14 @@ class CatalogController < ApplicationController
     # handler defaults, or have no facets.
     config.add_facet_fields_to_solr_request!
 
+    config.advanced_search.enabled = false
+
     # solr fields to be displayed in the index (search results) view
     #   The ordering of the field names is the order of the display
-    config.add_index_field "type_ssim", label: "Type"
-    config.add_index_field "contributingInstitution_ssim", label: "Contributing Institution"
-    config.add_index_field "intermediateProvider_ssim", label: "Intermediate Provider"
-    config.add_index_field "collection_ssim", label: "Collection"
+    config.add_index_field "type_ssim", label: "Type", join: true
+    config.add_index_field "contributingInstitution_ssim", label: "Contributing Institution", join: true
+    config.add_index_field "intermediateProvider_ssim", label: "Intermediate Provider", join: true
+    config.add_index_field "collection_ssim", label: "Collection", join: true
 
     # solr fields to be displayed in the show (single result) view
     #   The ordering of the field names is the order of the display
@@ -145,17 +148,17 @@ class CatalogController < ApplicationController
     config.add_show_field "format_ssim", label: "Format", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "language_ssim", label: "Language", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "date_ssim", label: "Date", link_to_facet: true, separator_options: facet_separator_options
-    config.add_show_field "description_tsim", label: "Description"
+    config.add_show_field "description_tsim", label: "Description", join: true
     config.add_show_field "extent_ssim", label: "Extent", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "publisher_ssim", label: "Publisher", link_to_facet: true, separator_options: facet_separator_options
-    config.add_show_field "relation_ssim", label: "Relation", link_to_facet: true
+    config.add_show_field "relation_ssim", label: "Relation", link_to_facet: true, join: true
     config.add_show_field "replacedBy_ssim", label: "Replaced By", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "replaces_ssim", label: "Replaces", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "rightsHolder_ssim", label: "Rights Holder", link_to_facet: true, separator_options: facet_separator_options
     config.add_show_field "source_ssim", label: "Source", link_to_facet: true, separator_options: facet_separator_options
-    config.add_show_field "id", label: "Identifier", link_to_facet: true
+    config.add_show_field "id", label: "Identifier", link_to_facet: true, join: true
     config.add_show_field "fileFormat_ssim",  label: "File Format", link_to_facet: true, separator_options: facet_separator_options
-    config.add_show_field "rights_ssim",  label: "Rights", link_to_facet: true
+    config.add_show_field "rights_ssim",  label: "Rights", link_to_facet: true, join: true
     config.add_show_field "rightsUri_ssim",  label: "Rights URI", helper_method: :record_page_links, separator_options: facet_separator_options
     config.add_show_field "iiifManifest_ssim",  label: "IIIF Manifest", helper_method: :record_page_links, separator_options: facet_separator_options
     config.add_show_field "iiifBaseUrl_ssim",  label: "IIIF Base URL", helper_method: :record_page_links, separator_options: facet_separator_options
@@ -275,5 +278,11 @@ class CatalogController < ApplicationController
     # if the name of the solr.SuggestComponent provided in your solrcongig.xml is not the
     # default 'mySuggester', uncomment and provide it below
     # config.autocomplete_suggester = 'mySuggester'
+  end
+
+  def advanced_search
+    raise ActionController::RoutingError, "Not Found" unless blacklight_config.advanced_search.enabled
+
+    super
   end
 end

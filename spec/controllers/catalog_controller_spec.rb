@@ -20,4 +20,30 @@ RSpec.describe CatalogController do
       )
     end
   end
+
+  describe "advanced search" do
+    it "is disabled" do
+      expect(described_class.blacklight_config.advanced_search.enabled).to be(false)
+    end
+  end
+
+  describe "multi-valued field display" do
+    let(:config) { described_class.blacklight_config }
+
+    def joined?(field)
+      field.join || field.separator_options.present?
+    end
+
+    it "joins every index field" do
+      config.index_fields.each_value do |field|
+        expect(joined?(field)).to be_truthy, "#{field.key} is not joined"
+      end
+    end
+
+    it "joins every show field that is not rendered by a helper method" do
+      config.show_fields.each_value.reject(&:helper_method).each do |field|
+        expect(joined?(field)).to be_truthy, "#{field.key} is not joined"
+      end
+    end
+  end
 end

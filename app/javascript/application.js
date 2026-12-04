@@ -2,4 +2,4 @@
 
 import "@popperjs/core"
 import "bootstrap" 
-import Blacklight from "blacklight"
+import Blacklight from "blacklight-frontend"
