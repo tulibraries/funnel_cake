@@ -279,4 +279,10 @@ class CatalogController < ApplicationController
     # default 'mySuggester', uncomment and provide it below
     # config.autocomplete_suggester = 'mySuggester'
   end
+
+  def advanced_search
+    raise ActionController::RoutingError, "Not Found" unless blacklight_config.advanced_search.enabled
+
+    super
+  end
 end
