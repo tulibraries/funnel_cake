@@ -59,4 +59,4 @@ group :production do
   gem "connection_pool"
 end
 
-gem "bot_challenge_page", "~> 1.2"
+gem "bot_challenge_page", "~> 1.3"
