@@ -69,3 +69,11 @@ jobs:
 
       - name: Run tests
         run: bundle exec rspec spec
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capybara-screenshots
+          path: tmp/capybara/
+          if-no-files-found: ignore

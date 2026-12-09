@@ -103,3 +103,20 @@ export SOLR_IP="127.0.0.1:8090"
 ```
 
 NOTE: The Funnelcake Solr repository should be seeded for the application to function properly
+
+### Running the tests
+
+```sh
+bundle exec rails dartsass:build  # specs that render pages need the compiled CSS
+bundle exec rspec
+```
+
+System specs tagged `js: true` run in headless Chrome through [Cuprite](https://github.com/rubycdp/cuprite) (configured in `spec/rails_helper.rb`). Other system specs use `rack_test` and need no browser. Cuprite talks to Chrome directly, so a local Chrome or Chromium install is all that's needed; there is no ChromeDriver. If Chrome isn't found, set `BROWSER_PATH` to its executable.
+
+To watch a JS spec run in a visible browser, turn off headless mode and optionally slow each step down (in seconds):
+
+```sh
+HEADLESS=false SLOWMO=0.5 bundle exec rspec spec/system/search_results_facets_spec.rb
+```
+
+When a system spec fails, a screenshot is saved to `tmp/capybara/`. In CI, these are uploaded as the `capybara-screenshots` artifact on failed runs.
