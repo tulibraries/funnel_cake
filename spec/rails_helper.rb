@@ -8,7 +8,23 @@ require File.expand_path("../config/environment", __dir__)
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 require "rspec/rails"
 require "vcr"
+require "capybara/cuprite"
 # Add additional requires below this line. Rails is not loaded until this point!
+
+Capybara.javascript_driver = :cuprite
+Capybara.default_max_wait_time = 5
+
+# Set HEADLESS=false to watch the browser locally; SLOWMO (seconds) slows each step.
+Capybara.register_driver :cuprite do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    process_timeout: 20,
+    timeout: 10,
+    window_size: [1200, 800],
+    headless: ENV["HEADLESS"] != "false",
+    slowmo: ENV["SLOWMO"]&.to_f
+  )
+end
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -34,6 +50,14 @@ rescue ActiveRecord::PendingMigrationError => e
   exit 1
 end
 RSpec.configure do |config|
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
+  config.before(:each, type: :system, js: true) do
+    driven_by :cuprite
+  end
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [Rails.root.join("spec/fixtures")]
 
@@ -69,6 +93,7 @@ end
 VCR.configure do |config|
   config.cassette_library_dir = "spec/fixtures/vcr_cassettes"
   config.hook_into :webmock
+  config.ignore_request { |request| URI(request.uri).path == "/__identify__" }
 
   config.filter_sensitive_data("<SOLR_AUTHORIZATION>") do |interaction|
     interaction.request.headers["Authorization"]&.first

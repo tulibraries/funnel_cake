@@ -48,6 +48,7 @@ end
 
 group :test do
   gem "capybara", ">= 2.15"
+  gem "cuprite"
   gem "launchy"
   gem "rspec"
   gem "rspec-rails"
