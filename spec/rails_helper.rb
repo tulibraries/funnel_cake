@@ -11,11 +11,12 @@ require "vcr"
 require "capybara/cuprite"
 # Add additional requires below this line. Rails is not loaded until this point!
 
-Capybara.javascript_driver = :cuprite
+Capybara.javascript_driver = :cuprite_chrome
 Capybara.default_max_wait_time = 5
 
+# Not named :cuprite, because Rails' driven_by replaces a driver with that name with its own defaults.
 # Set HEADLESS=false to watch the browser locally; SLOWMO (seconds) slows each step.
-Capybara.register_driver :cuprite do |app|
+Capybara.register_driver :cuprite_chrome do |app|
   Capybara::Cuprite::Driver.new(
     app,
     process_timeout: 20,
@@ -55,7 +56,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    driven_by :cuprite
+    driven_by :cuprite_chrome
   end
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
