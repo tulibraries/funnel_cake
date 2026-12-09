@@ -144,7 +144,7 @@ GEM
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
-    dalli (5.3.4)
+    dalli (5.5.0)
       logger
     dartsass-rails (0.5.1)
       railties (>= 6.0.0)
@@ -663,7 +663,7 @@ CHECKSUMS
   crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
-  dalli (5.3.4) sha256=4524bf4833c753631d16a04463a8c494e08ea8014d753436b3a58d24c623a419
+  dalli (5.5.0) sha256=ef8767ef27e9e2883086b95b8794ddc129be182615103ed21b61f4964bffab7e
   dartsass-rails (0.5.1) sha256=f19510fb1b29c76c1739a06954d615f1d20ad653b6fc668dd7c68542bb303a1a
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
