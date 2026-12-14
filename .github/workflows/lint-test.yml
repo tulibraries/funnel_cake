@@ -70,6 +70,13 @@ jobs:
       - name: Run tests
         run: bundle exec rspec spec
 
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        continue-on-error: true
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ./coverage/lcov/app.lcov
+
       - name: Upload failure screenshots
         if: failure()
         uses: actions/upload-artifact@v7

@@ -52,6 +52,8 @@ group :test do
   gem "launchy"
   gem "rspec"
   gem "rspec-rails"
+  gem "simplecov", require: false
+  gem "simplecov-lcov", require: false
   gem "webmock"
 end
 
