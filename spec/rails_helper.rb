@@ -23,8 +23,11 @@ Capybara.register_driver :cuprite_chrome do |app|
     timeout: 10,
     window_size: [1200, 800],
     headless: ENV["HEADLESS"] != "false",
-    slowmo: ENV["SLOWMO"]&.to_f
-  )
+    slowmo: ENV["SLOWMO"]&.to_f,
+    url_blacklist: [
+      %r{\Ahttps://digitalcollections\.tricolib\.brynmawr\.edu/}
+    ]
+   )
 end
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
