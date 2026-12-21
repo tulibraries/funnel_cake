@@ -15,8 +15,8 @@ RSpec.describe "Search results facets", type: :system, js: true do
 
       toggle.click
 
+      expect(facet).to have_css('button.accordion-button[aria-expanded="true"]')
       expect(facet).to have_css(".facet-values li", visible: :visible, minimum: 1)
-      expect(toggle["aria-expanded"]).to eq("true")
     end
   end
 end
